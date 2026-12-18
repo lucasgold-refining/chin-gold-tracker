@@ -122,6 +122,14 @@ input.pur::placeholder{font-weight:800;font-size:1.25em;color:#6b605c;opacity:1}
 /* Fine print for Iyam only: small, light grey (about 2.4:1 on the quote and page backgrounds), hard to read from across the counter. */
 .fine{font-size:11px;line-height:1.35;font-weight:400;color:#a89a96;text-align:center;margin-top:2px}
 .fine b{font-weight:400}
+/* v55: the Quote tab purity box is about 40% smaller and muted, so a customer across the counter can't easily read it; Chin can still read and tap it up close. Focused, it brightens so Chin can see what he types. */
+#qCell{width:60%;max-width:240px;margin-left:auto;margin-right:auto;background:#fbf8f7;border-width:1.5px;border-color:#d9cfca;border-radius:10px;padding:3px}
+#qCell input.bigin{min-height:50px;font-size:23px;font-weight:700;color:#8a7c77;padding:4px 6px}
+#qCell input.bigin:focus{padding:4px 6px;color:#3a2a26}
+#qCell input.bigin::placeholder{color:#a3968f;opacity:1}
+label[for=qp]{width:fit-content;margin-left:auto;margin-right:auto;text-align:center}
+#qCell:focus-within{border-width:2px;border-color:#b98a78;padding:2.5px;background:#fdf1ec;box-shadow:0 0 0 2px #f0d6cb}
+#qCell input::selection{background:#f3d9cd;color:#3a2a26}
 .seglbl{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 5px}
 #wuHelp{margin:6px 0 2px;line-height:1.35}
 .nowrap{white-space:nowrap}
@@ -559,7 +567,7 @@ input.basein{font-size:34px;font-weight:900;text-align:center;min-height:74px}
 <div class="toast" id="toast"></div>
 <script>
 'use strict';
-const APP_VERSION = 54;
+const APP_VERSION = 55;
 const CFG_KEY = 'chin-gold-tracker-config', CACHE_KEY = 'chin-gold-tracker-state', BQ_KEY = 'chin-gold-tracker-batchquote', Q_KEY = 'chin-gold-tracker-queue', DED_KEY = 'chin-gold-tracker-deduction', LQ_KEY = 'chin-gold-tracker-lastquote', QM_KEY = 'chin-gold-tracker-quotemode', BB_KEY = 'chin-gold-tracker-batchbuy', TM_KEY = 'chin-gold-tracker-tabmask', RN_KEY = 'chin-gold-tracker-sellbase', BE_KEY = 'chin-gold-tracker-batchest', WU_KEY = 'chin-gold-tracker-weightunit', OBP_KEY = 'chin-gold-tracker-offbase';
 const OFFLINE_MSG = "You're offline. This needs internet.";
 const SYNC_EVERY_MS = 60000;
