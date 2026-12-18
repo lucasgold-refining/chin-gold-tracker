@@ -122,14 +122,20 @@ input.pur::placeholder{font-weight:800;font-size:1.25em;color:#6b605c;opacity:1}
 /* Fine print for Iyam only: small, light grey (about 2.4:1 on the quote and page backgrounds), hard to read from across the counter. */
 .fine{font-size:11px;line-height:1.35;font-weight:400;color:#a89a96;text-align:center;margin-top:2px}
 .fine b{font-weight:400}
-/* v55: the Quote tab purity box is about 40% smaller and muted, so a customer across the counter can't easily read it; Chin can still read and tap it up close. Focused, it brightens so Chin can see what he types. */
-#qCell{width:60%;max-width:240px;margin-left:auto;margin-right:auto;background:#fbf8f7;border-width:1.5px;border-color:#d9cfca;border-radius:10px;padding:3px}
-#qCell input.bigin{min-height:50px;font-size:23px;font-weight:700;color:#8a7c77;padding:4px 6px}
-#qCell input.bigin:focus{padding:4px 6px;color:#3a2a26}
+/* v55 + v56: the Quote tab purity box. v56: by default (not being typed in) it is about half the v55 size and muted, so a customer
+   across the counter can't easily read it, even when the XRF fills it. When Chin taps it to type, it grows to a comfortable size with
+   dark text, and shrinks back when he leaves it. The input keeps font-size 16px or more at rest (iPhone Safari zooms the page when a
+   focused field is under 16px); the small look comes from transform: scale(.85) (16px x .85 = about 13.6px on screen). */
+#qCell{position:relative;width:112px;height:34px;margin:5px auto;background:#fbf8f7;border-width:1.5px;border-color:#d9cfca;border-radius:9px;padding:0;transition:width .18s ease,height .18s ease,background-color .18s ease,border-color .18s ease}
+#qCell::before{content:"";position:absolute;inset:-7px -22px}   /* bigger tap area around the small box */
+#qCell input.bigin{position:absolute;left:50%;top:50%;width:125%;height:125%;min-height:0;margin:0;padding:0;font-size:16px;font-weight:700;color:#8a7c77;transform:translate(-50%,-50%) scale(.85);transition:transform .18s ease,font-size .18s ease,color .18s ease}
 #qCell input.bigin::placeholder{color:#a3968f;opacity:1}
 label[for=qp]{width:fit-content;margin-left:auto;margin-right:auto;text-align:center}
-#qCell:focus-within{border-width:2px;border-color:#b98a78;padding:2.5px;background:#fdf1ec;box-shadow:0 0 0 2px #f0d6cb}
+#qCell:focus-within{width:68%;max-width:260px;height:62px;margin-top:5px;margin-bottom:5px;border-width:2px;border-color:#a35c45;padding:0;background:#fdf1ec;box-shadow:0 0 0 2px #f0d6cb}
+#qCell:focus-within input.bigin{font-size:25px;color:#3a2a26;transform:translate(-50%,-50%) scale(1)}
+#qCell:focus-within input.bigin::placeholder{color:#8a7c77}
 #qCell input::selection{background:#f3d9cd;color:#3a2a26}
+@media (prefers-reduced-motion:reduce){#qCell,#qCell input.bigin{transition:none}}
 .seglbl{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 5px}
 #wuHelp{margin:6px 0 2px;line-height:1.35}
 .nowrap{white-space:nowrap}
@@ -567,7 +573,7 @@ input.basein{font-size:34px;font-weight:900;text-align:center;min-height:74px}
 <div class="toast" id="toast"></div>
 <script>
 'use strict';
-const APP_VERSION = 55;
+const APP_VERSION = 56;
 const CFG_KEY = 'chin-gold-tracker-config', CACHE_KEY = 'chin-gold-tracker-state', BQ_KEY = 'chin-gold-tracker-batchquote', Q_KEY = 'chin-gold-tracker-queue', DED_KEY = 'chin-gold-tracker-deduction', LQ_KEY = 'chin-gold-tracker-lastquote', QM_KEY = 'chin-gold-tracker-quotemode', BB_KEY = 'chin-gold-tracker-batchbuy', TM_KEY = 'chin-gold-tracker-tabmask', RN_KEY = 'chin-gold-tracker-sellbase', BE_KEY = 'chin-gold-tracker-batchest', WU_KEY = 'chin-gold-tracker-weightunit', OBP_KEY = 'chin-gold-tracker-offbase';
 const OFFLINE_MSG = "You're offline. This needs internet.";
 const SYNC_EVERY_MS = 60000;
@@ -1706,7 +1712,7 @@ const hashView = () => (location.hash.match(/^#(quote|buy|stock|sales|dash)$/) |
 let view = hashView() || 'quote';
 function go(v) { if (v === 'buy' && view !== 'buy') prefillBuy(); view = v; document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); render(); window.scrollTo(0, 0); if (v === 'quote') focusQuote(); }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.v));
-function focusQuote() { const el = $('#qp'); if (el && matchMedia('(min-width:900px)').matches) el.focus(); }
+function focusQuote() {}   // v56: no laptop auto-focus on the Quote purity box, so it starts in its small default size until Chin clicks it
 
 function header() {
   const s = S();
